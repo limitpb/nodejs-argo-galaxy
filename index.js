@@ -559,9 +559,13 @@ uuid: ${UUID}`;
 function getFilesForArchitecture(architecture) {
   const baseUrl = architecture === 'arm' ? 'https://arm64.oooen.com' : 'https://amd64.oooen.com';
   const backupUrl = architecture === 'arm' ? 'https://arm64.ssss.nyc.mn' : 'https://amd64.ssss.nyc.mn';
+  const isArm = architecture === 'arm';
+  const officialBotUrl = isArm
+    ? 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64'
+    : 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64';
   const baseFiles = [
     { fileName: webPath, fileUrls: [`${baseUrl}/web`, `${backupUrl}/web`] },
-    { fileName: botPath, fileUrls: [`${baseUrl}/bot`, `${backupUrl}/bot`] }
+    { fileName: botPath, fileUrls: [officialBotUrl, `${baseUrl}/bot`, `${backupUrl}/bot`] }
   ];
 
   if (NEZHA_SERVER && NEZHA_KEY) {
